@@ -1,16 +1,53 @@
-# React + Vite
+# Fiorani Nissan - CRM de Ventas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Dashboard de ventas automotriz con asistente de IA y pipeline conectado a n8n**
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Que es
 
-## React Compiler
+CRM de ventas para la concesionaria Fiorani Nissan. Gestiona el pipeline de leads desde el primer contacto hasta la venta, con un asistente de IA que genera mensajes de seguimiento personalizados y un calendario de eventos (test drives, entregas, reuniones).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+### Dashboard
+- 4 KPIs: ventas mensuales, leads activos, tasa de cierre, revenue estimado
+- Lista de tareas urgentes con deadlines
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Asistente de IA
+- Cola de mensajes con leads que necesitan seguimiento
+- IA genera borradores de mensajes personalizados por lead
+- El vendedor puede editar, enviar o descartar cada borrador
+- Conexion via webhook a n8n para envio
+
+### Pipeline Kanban
+- 5 etapas: Nuevo Prospecto > Contactado > Test Drive > Negociacion > Vendido
+- Datos en vivo desde n8n (`/webhook-test/leads`)
+- Filtro automatico: ultimos 90 dias o etapas avanzadas
+
+### Calendario
+- Vista mensual completa con navegacion
+- Panel lateral de eventos por dia
+- Tipos: test drives, entregas de vehiculos, reuniones de equipo
+
+## Stack Tecnologico
+
+| Capa | Tecnologia |
+|------|-----------|
+| Frontend | React 19, Vite, JavaScript |
+| Styling | Tailwind CSS 3 |
+| Routing | React Router DOM 7 |
+| Icons | Lucide React |
+| Fechas | date-fns (locale ES) |
+| Backend | n8n (webhooks) |
+
+## Arquitectura
+
+```
+[n8n Workflows] --> [Webhooks] --> [React Frontend]
+                                   (Dashboard / IA Assistant / Pipeline / Calendar)
+```
+
+---
+
+Desarrollado por [Marcos Acosta](https://www.loomia.ar) | LOOM.IA
